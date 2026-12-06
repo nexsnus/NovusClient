@@ -15,6 +15,7 @@ jobs:
     steps:
       - name: Send release to Discord
         env:
+          IS_PRERELEASE: ${{ github.event.release.prerelease }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           RELEASE_NAME: ${{ github.event.release.name }}
           RELEASE_TAG: ${{ github.event.release.tag_name }}
@@ -26,6 +27,10 @@ jobs:
           import os
           import urllib.request
           import urllib.error
+
+          if os.environ.get("IS_PRERELEASE") == "true":
+            print("Pre-Release erkannt – Discord-Nachricht wird übersprungen.")
+            exit(0)
 
           webhook = os.environ["DISCORD_WEBHOOK"]
           name = os.environ.get("RELEASE_NAME") or "Manueller Test"
